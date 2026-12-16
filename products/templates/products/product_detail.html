@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .details {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #2874f0;
+        }
+
+        .price {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        a, button {
+            display: inline-block;
+            background: #2874f0;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        form {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="details">
+
+        <h1>{{ product.name }}</h1>
+
+        <p>{{ product.description }}</p>
+
+        <p class="price">Rs. {{ product.price }}</p>
+
+        <p>Category: {{ product.category.name }}</p>
+
+        <p>Available Stock: {{ product.stock }}</p>
+
+        {% if user.is_authenticated %}
+
+            {% if product.stock > 0 %}
+
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Add to Cart</button>
+                </form>
+
+            {% else %}
+
+                <p>Product is out of stock.</p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p>Please <a href="{% url 'login' %}">Login</a> to add products to your cart.</p>
+
+        {% endif %}
+
+        <a href="{% url 'product_list' %}">Back to Products</a>
+
+    </div>
+
+</body>
+</html>

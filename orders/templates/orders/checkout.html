@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2874f0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .total {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Checkout</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h3>Order Summary</h3>
+
+    {% for item in cart_items %}
+        <p>
+            {{ item.product.name }} -
+            {{ item.quantity }} × Rs. {{ item.product.price }}
+        </p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>Delivery Details</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" maxlength="15" required>
+
+        <label>Address</label>
+        <textarea name="address" required></textarea>
+
+        <label>City</label>
+        <input type="text" name="city" required>
+
+        <label>Postal Code</label>
+        <input type="text" name="postal_code" maxlength="10" required>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'cart_view' %}">Back to Cart</a>
+
+</div>
+
+</body>
+</html>

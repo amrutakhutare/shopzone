@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .profile-container {
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2874f0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2874f0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2874f0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text"
+               value="{{ user.username }}"
+               readonly>
+
+        <label>First Name</label>
+        <input type="text"
+               name="first_name"
+               value="{{ user.first_name }}">
+
+        <label>Last Name</label>
+        <input type="text"
+               name="last_name"
+               value="{{ user.last_name }}">
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               value="{{ user.email }}">
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Homepage Banner */
+
+.home-banner {
+    background-image: url("../images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    margin: 20px;
+    border-radius: 12px;
+}
+
+.banner-content {
+    color: white;
+    max-width: 450px;
+}
+
+.banner-content h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.banner-content p {
+    font-size: 18px;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #0875d1;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 15px;
+}

@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        a {
+            display: inline-block;
+            background: #2874f0;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Order Placed Successfully!</h1>
+
+    <p>Thank you for shopping with ShopZone.</p>
+
+    <h3>Order ID: {{ order.id }}</h3>
+
+    <p>Customer: {{ order.full_name }}</p>
+
+    <p>Phone: {{ order.phone }}</p>
+
+    <p>Delivery Address: {{ order.address }}, {{ order.city }}</p>
+
+    <p>Postal Code: {{ order.postal_code }}</p>
+
+    <h2>Total Amount: Rs. {{ order.total_amount }}</h2>
+
+    <h3>Ordered Products</h3>
+
+    {% for item in order.items.all %}
+        <p>
+            {{ item.product_name }} -
+            {{ item.quantity }} × Rs. {{ item.price }}
+        </p>
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'product_list' %}">Continue Shopping</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results - ShopZone</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Search Results</h1>
+
+    <form method="GET" action="{% url 'search_products' %}">
+        <input type="text" name="q"
+               value="{{ query }}"
+               placeholder="Search products">
+
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if products %}
+        {% for product in products %}
+            <div class="product">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <p>Price: ₹{{ product.price }}</p>
+                <p>Available Stock: {{ product.stock }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

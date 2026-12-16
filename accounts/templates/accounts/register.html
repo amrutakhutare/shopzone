@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Register</title>
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .container{
+            width: 350;
+            margin: 70px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        h2{
+            text-align: center;
+            color: #333;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button:hover{
+            background: #1558c0;
+        }
+        .success{
+            color: green;
+            text-align: center;
+        }
+        .errorlist{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ShopZone Registration</h2>
+
+        {% if success %}
+            <p class="success">Registration successful!</p>
+        {% endif%}
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p}}
+
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account?</p>
+        <a href="#">Login</a>
+    </div>
+</body>
+</html>

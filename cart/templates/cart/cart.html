@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #2874f0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .remove {
+            background: #e53935;
+        }
+
+        .total {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 60px;
+            padding: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Shopping Cart</h1>
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% for item in cart_items %}
+
+        <div class="item">
+
+            <h3>{{ item.product.name }}</h3>
+
+            <p>Price: Rs. {{ item.product.price }}</p>
+
+            <p>Subtotal: Rs. {{ item.total_price }}</p>
+
+            <form method="POST" action="{% url 'update_quantity' item.id %}">
+                {% csrf_token %}
+
+                <label>Quantity:</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="{{ item.quantity }}"
+                    min="1"
+                    max="{{ item.product.stock }}"
+                    required
+                >
+
+                <button type="submit">Update</button>
+            </form>
+
+            <form method="POST" action="{% url 'remove_from_cart' item.id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="remove">
+                    Remove
+                </button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your cart is empty.</p>
+
+    {% endfor %}
+
+    <p class="total">Total: Rs. {{ total }}</p>
+
+    <a href="{% url 'product_list' %}">Continue Shopping</a>
+    {% if cart_items %}
+        <a href="{% url 'checkout' %}">Proceed to Checkout</a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
