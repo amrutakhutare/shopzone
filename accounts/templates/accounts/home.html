@@ -246,8 +246,11 @@
         <div class="categories">
             {% for category in categories %}
                 <div class="category">
-                    {% if category.image %}
-                        <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    {% if category.name == "Books" %}
+                        <img src="{% static 'images/categories/books.jpg' %}" alt="Books">
+
+                    {% elif category.name == "Electronics" %}
+                        <img src="{% static 'images/categories/electronics.jpg' %}" alt="Electronics">
                     {% endif %}
                     {{category.name}}
                 </div>

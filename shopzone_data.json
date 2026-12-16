@@ -1,0 +1,151 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$2q02cA7KsBO31AWbfjnMmw$sYmxfLdnXQ/7zlkRGNfSCIDcH2EaYWCgcvvr825GqsM=",
+    "last_login": "2026-12-11T13:53:53.635Z",
+    "is_superuser": true,
+    "username": "sakshi",
+    "first_name": "",
+    "last_name": "",
+    "email": "sakshi@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-10T16:38:21.694Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$EgZN68tTzLigu0V2NmoT04$e2Hf7Dg77fW25aqJBSoXSUutOBxW3GcJHc21PSFZBYw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "amruta",
+    "first_name": "",
+    "last_name": "",
+    "email": "amruta@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-11T14:01:17.362Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "name": "Electronics",
+    "description": "Electronic Items",
+    "image": "categories/Electronic.jpg"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "name": "Books",
+    "description": "Always new",
+    "image": "categories/books.jpg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Laptop",
+    "description": "Laptop for students",
+    "price": "45000.00",
+    "stock": 8,
+    "image": "products/laptop.jpg",
+    "created_at": "2026-12-10T16:42:57.359Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "name": "Historical",
+    "description": "history knowledge",
+    "price": "400.00",
+    "stock": 20,
+    "image": "products/history.jpg",
+    "created_at": "2026-12-13T15:08:05.652Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Mobile",
+    "description": "Everyday use",
+    "price": "30000.00",
+    "stock": 12,
+    "image": "products/Mobile.avif",
+    "created_at": "2026-12-13T15:08:53.326Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 2,
+    "name": "Novels",
+    "description": "thinking",
+    "price": "350.00",
+    "stock": 15,
+    "image": "products/novel.jpg",
+    "created_at": "2026-12-13T15:09:46.329Z"
+  }
+},
+{
+  "model": "cart.cart",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "sakshi"
+    ],
+    "created_at": "2026-12-13T14:04:33.066Z"
+  }
+},
+{
+  "model": "cart.cartitem",
+  "pk": 5,
+  "fields": {
+    "cart": 1,
+    "product": 2,
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "sakshi"
+    ],
+    "full_name": "Amruta Khutare",
+    "phone": "09146945128",
+    "address": "Toshiharu, thane,421601",
+    "city": "mumbai",
+    "postal_code": "421601",
+    "total_amount": "90000.00",
+    "created_at": "2026-12-13T14:38:58.103Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product_name": "Laptop",
+    "price": "45000.00",
+    "quantity": 2
+  }
+}
+]
