@@ -1,0 +1,46 @@
+django
+{% extends 'accounts/home.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>{{ category.name }}</h2>
+    <p>Products in {{ category.name }}</p>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <a href="{% url 'product_detail' product.id %}"
+                   style="text-decoration: none; color: inherit;">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}"
+                             width="200">
+                    {% endif %}
+
+                    <h3>{{ product.name }}</h3>
+
+                </a>
+
+                <p>{{ product.description }}</p>
+                <p>Price: Rs. {{ product.price }}</p>
+                <p>Stock: {{ product.stock }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No products available in this category.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
