@@ -5,7 +5,10 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from .forms import RegisterForm
 from products.models import Product,Category 
+import logging
 
+
+logger = logging.getLogger(__name__)
 
 def home(request):
     products=Product.objects.all()
@@ -14,11 +17,15 @@ def home(request):
     print("TOTAL PRODUCTS:", products.count())
     print("TOTAL CATEGORIES:", categories.count())
 
-    return render( 
-        request,'accounts/home.html',{
-            'products':products,
-            'categories':categories
-        })
+    try:
+        return render( 
+            request,'accounts/home.html',{
+                'products':products,
+                'categories':categories
+            })
+    except Exception:
+        logger.exception("ERROR WHILE LOADING SHOPZONE HOMEPAGE")
+        raise
 
 def register(request):
 
@@ -51,20 +58,21 @@ def register(request):
 
 # for login and logout 
 
-def user_login(request):
-    if request.method=='POST':
-        form=AuthenticationForm(request,data=request.POST)
-        if form.is_valid():
-            username=form.cleaned_data['username']
-            password=form.cleaned_data['password']
 
-            user=authenticate(request,username=username,password=password)
-            if user is not None:
-                login(request,user)
-                return redirect('home')
-        else:
-            form=AuthenticationForm()
-        return render(request,'accounts/login.html',{'form':form})
+def user_login(request):
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect('home')
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'accounts/login.html', {'form': form})
 
 
 def user_logout(request):
