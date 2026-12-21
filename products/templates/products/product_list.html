@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,8 +80,16 @@
         <div class="products">
             {% for product in products %}
             <div class="product">
-                {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% if product.name == "Historical" %}
+                    <img src="{% static 'images/products/history.jpg' %}" alt="{{ product.name }}">
+                {% elif product.name == "Novels" %}
+                    <img src="{% static 'images/products/novel.jpg' %}" alt="{{ product.name }}">
+                {% elif product.name == "Laptop" %}
+                    <img src="{% static 'images/products/laptop.jpg' %}" alt="{{ product.name }}">
+                {% elif product.name == "Mobile" %}
+                    <img src="{% static 'images/products/Mobile.avif' %}" alt="{{ product.name }}">
+                {% else %}
+                    <p>Image not available</p>
                 {% endif %}
                 <h3>{{product.name}}</h3>
                 <p>{{product.description}}</p>

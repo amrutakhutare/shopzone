@@ -1,4 +1,4 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,14 +62,17 @@
     <div class="details">
 
         <h1>{{ product.name }}</h1>
-        {% if product.image %}
-            <img class="product-image"
-                 src="{{ product.image.url }}"
-                 alt="{{ product.name }}"
-                width="300">
-        {% else %}
-            <p>Image not available</p>
-        {% endif %}
+            {% if product.name == "Historical" %}
+                <img class="product-image" src="{% static 'images/products/history.jpg' %}" alt="{{ product.name }}">
+            {% elif product.name == "Novels" %}
+                <img class="product-image" src="{% static 'images/products/novel.jpg' %}" alt="{{ product.name }}">
+            {% elif product.name == "Laptop" %}
+                <img class="product-image" src="{% static 'images/products/laptop.jpg' %}" alt="{{ product.name }}">
+            {% elif product.name == "Mobile" %}
+                <img class="product-image" src="{% static 'images/products/Mobile.avif' %}" alt="{{ product.name }}">
+            {% else %}
+                <p>Image not available</p>
+            {% endif %}
 
 
         <p>{{ product.description }}</p>
